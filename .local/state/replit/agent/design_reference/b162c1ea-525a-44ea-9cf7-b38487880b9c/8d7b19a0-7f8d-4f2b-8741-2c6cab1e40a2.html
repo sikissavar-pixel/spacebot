@@ -1,0 +1,671 @@
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpaceBot AI - Uzay Temalı Chatbot Yönetim Paneli</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        darkMode: 'class',
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    popover: {
+                        DEFAULT: "var(--popover)",
+                        foreground: "var(--popover-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                    chart: {
+                        "1": "var(--chart-1)",
+                        "2": "var(--chart-2)",
+                        "3": "var(--chart-3)",
+                        "4": "var(--chart-4)",
+                        "5": "var(--chart-5)",
+                    }
+                },
+                fontFamily: {
+                    sans: ["Inter", "system-ui", "sans-serif"],
+                    mono: ["JetBrains Mono", "monospace"],
+                },
+                animation: {
+                    'pulse-glow': 'pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    'float': 'float 3s ease-in-out infinite',
+                }
+            },
+        }
+    };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --background: hsl(224 71% 4%);
+            --foreground: hsl(213 31% 91%);
+            --card: hsl(224 71% 8%);
+            --card-foreground: hsl(213 31% 91%);
+            --popover: hsl(224 71% 8%);
+            --popover-foreground: hsl(213 31% 91%);
+            --primary: hsl(239 84% 67%);
+            --primary-foreground: hsl(0 0% 100%);
+            --secondary: hsl(215 28% 17%);
+            --secondary-foreground: hsl(213 31% 91%);
+            --muted: hsl(223 47% 11%);
+            --muted-foreground: hsl(215.4 16.3% 56.9%);
+            --accent: hsl(262 83% 58%);
+            --accent-foreground: hsl(0 0% 100%);
+            --destructive: hsl(0 63% 31%);
+            --destructive-foreground: hsl(0 85% 97%);
+            --border: hsl(216 34% 17%);
+            --input: hsl(216 34% 17%);
+            --ring: hsl(239 84% 67%);
+            --chart-1: hsl(239 84% 67%);
+            --chart-2: hsl(262 83% 58%);
+            --chart-3: hsl(291 64% 42%);
+            --chart-4: hsl(200 98% 39%);
+            --chart-5: hsl(217 91% 60%);
+            --radius: 0.75rem;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(99, 102, 241, 0.6);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, hsl(224 71% 4%) 0%, hsl(224 71% 6%) 25%, hsl(262 83% 8%) 50%, hsl(224 71% 4%) 100%);
+        }
+        
+        .cosmic-border {
+            border: 1px solid transparent;
+            background: linear-gradient(hsl(224 71% 8%), hsl(224 71% 8%)) padding-box,
+                        linear-gradient(135deg, hsl(239 84% 67%), hsl(262 83% 58%)) border-box;
+        }
+        
+        .star-field {
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+                radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.6), transparent),
+                radial-gradient(2px 2px at 160px 30px, #ddd, transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground gradient-bg star-field min-h-screen">
+    <!-- @COMPONENT: AppLayout -->
+    <div class="flex min-h-screen">
+        <!-- @COMPONENT: Sidebar -->
+        <aside class="w-64 bg-card border-r border-border cosmic-border">
+            <div class="p-6">
+                <!-- Logo and Brand -->
+                <div class="flex items-center space-x-3 mb-8">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary to-accent rounded-lg flex items-center justify-center animate-pulse-glow">
+                        <i class="fas fa-robot text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">SpaceBot AI</h1>
+                        <p class="text-xs text-muted-foreground">Uzay Çağı Chatbot</p>
+                    </div>
+                </div>
+                
+                <!-- Navigation Menu -->
+                <nav class="space-y-2">
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 rounded-md bg-primary/10 text-primary border border-primary/20 transition-colors">
+                        <i class="fas fa-chart-line w-5"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors">
+                        <i class="fas fa-robot w-5"></i>
+                        <span>Bot Yönetimi</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors">
+                        <i class="fas fa-brain w-5"></i>
+                        <span>Bot Eğitimi</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors">
+                        <i class="fas fa-code w-5"></i>
+                        <span>Entegrasyon</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors">
+                        <i class="fas fa-flask w-5"></i>
+                        <span>Test Alanı</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors">
+                        <i class="fas fa-chart-bar w-5"></i>
+                        <span>İstatistikler</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors">
+                        <i class="fas fa-cog w-5"></i>
+                        <span>Ayarlar</span>
+                    </a>
+                </nav>
+                
+                <!-- Subscription Status -->
+                <div class="mt-8 p-4 bg-gradient-to-r from-accent/20 to-primary/20 rounded-lg border border-accent/30">
+                    <div class="flex items-center space-x-2 mb-2">
+                        <i class="fas fa-crown text-accent"></i>
+                        <span class="text-sm font-medium">Pro Plan</span>
+                    </div>
+                    <p class="text-xs text-muted-foreground mb-3">Sınırsız bot kullanımı</p>
+                    <button class="w-full text-xs px-3 py-1 bg-accent text-accent-foreground rounded-md hover:bg-accent/90 transition-colors">
+                        Planı Yükselt
+                    </button>
+                </div>
+            </div>
+        </aside>
+        <!-- @END_COMPONENT: Sidebar -->
+        
+        <!-- @COMPONENT: MainContent -->
+        <main class="flex-1">
+            <!-- @COMPONENT: Header -->
+            <header class="bg-card border-b border-border p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-bold">Dashboard</h2>
+                        <p class="text-muted-foreground">Bot performansınızı yönetin ve izleyin</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <!-- Quick Actions -->
+                        <button class="p-2 rounded-md bg-secondary hover:bg-secondary/80 transition-colors" title="Bildirimler">
+                            <i class="fas fa-bell text-muted-foreground"></i>
+                        </button>
+                        
+                        <!-- User Menu -->
+                        <div class="flex items-center space-x-3">
+                            <div class="text-right">
+                                <p class="text-sm font-medium" data-bind="user.name">Ahmet Yılmaz</p>
+                                <p class="text-xs text-muted-foreground" data-bind="user.email">ahmet@example.com</p>
+                            </div>
+                            <div class="w-10 h-10 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center">
+                                <span class="text-white font-medium">AY</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- @END_COMPONENT: Header -->
+            
+            <!-- @COMPONENT: DashboardContent -->
+            <div class="p-6 space-y-6">
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Active Bots Card -->
+                    <div class="bg-card rounded-lg p-6 cosmic-border hover:shadow-lg hover:shadow-primary/20 transition-all">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-muted-foreground text-sm">Aktif Botlar</p>
+                                <p class="text-3xl font-bold text-primary" data-bind="stats.activeBots">3</p>
+                            </div>
+                            <div class="w-12 h-12 bg-primary/20 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-robot text-primary text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center text-sm text-green-400">
+                            <i class="fas fa-arrow-up mr-1"></i>
+                            <span>+2 bu ay</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Monthly Messages Card -->
+                    <div class="bg-card rounded-lg p-6 cosmic-border hover:shadow-lg hover:shadow-accent/20 transition-all">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-muted-foreground text-sm">Aylık Mesaj</p>
+                                <p class="text-3xl font-bold text-accent" data-bind="stats.monthlyMessages">12,549</p>
+                            </div>
+                            <div class="w-12 h-12 bg-accent/20 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-comments text-accent text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center text-sm text-green-400">
+                            <i class="fas fa-arrow-up mr-1"></i>
+                            <span>+15% önceki aya göre</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Response Rate Card -->
+                    <div class="bg-card rounded-lg p-6 cosmic-border hover:shadow-lg hover:shadow-blue-500/20 transition-all">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-muted-foreground text-sm">Yanıt Oranı</p>
+                                <p class="text-3xl font-bold text-blue-400" data-bind="stats.responseRate">97.2%</p>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-check-circle text-blue-400 text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center text-sm text-green-400">
+                            <i class="fas fa-arrow-up mr-1"></i>
+                            <span>+2.1% bu hafta</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Average Response Time Card -->
+                    <div class="bg-card rounded-lg p-6 cosmic-border hover:shadow-lg hover:shadow-orange-500/20 transition-all">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-muted-foreground text-sm">Ort. Yanıt Süresi</p>
+                                <p class="text-3xl font-bold text-orange-400" data-bind="stats.avgResponseTime">0.8s</p>
+                            </div>
+                            <div class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-clock text-orange-400 text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center text-sm text-green-400">
+                            <i class="fas fa-arrow-down mr-1"></i>
+                            <span>-0.2s iyileşme</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Main Content Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Bot Management Section -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- Your Bots -->
+                        <div class="bg-card rounded-lg cosmic-border">
+                            <div class="p-6 border-b border-border">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-lg font-semibold">Botlarınız</h3>
+                                    <button class="px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors">
+                                        <i class="fas fa-plus mr-2"></i>
+                                        Yeni Bot
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="p-6 space-y-4">
+                                <!-- @MAP: bots.map(bot => ( -->
+                                <div class="flex items-center justify-between p-4 bg-secondary/30 rounded-lg border border-border hover:border-primary/50 transition-colors" data-mock="true">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-12 h-12 bg-gradient-to-br from-primary to-accent rounded-lg flex items-center justify-center">
+                                            <i class="fas fa-robot text-white"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-medium" data-bind="bot.name">Müşteri Destek Botu</h4>
+                                            <p class="text-sm text-muted-foreground" data-bind="bot.description">Genel müşteri sorularını yanıtlar</p>
+                                            <div class="flex items-center space-x-4 mt-1">
+                                                <span class="text-xs px-2 py-1 bg-green-500/20 text-green-400 rounded-full">Aktif</span>
+                                                <span class="text-xs text-muted-foreground" data-bind="bot.lastActivity">Son güncelleme: 2 saat önce</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="p-2 text-muted-foreground hover:text-foreground transition-colors" title="Düzenle">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="p-2 text-muted-foreground hover:text-foreground transition-colors" title="Test Et">
+                                            <i class="fas fa-play"></i>
+                                        </button>
+                                        <button class="p-2 text-muted-foreground hover:text-red-400 transition-colors" title="Sil">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center justify-between p-4 bg-secondary/30 rounded-lg border border-border hover:border-primary/50 transition-colors" data-mock="true">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-12 h-12 bg-gradient-to-br from-accent to-primary rounded-lg flex items-center justify-center">
+                                            <i class="fas fa-robot text-white"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-medium" data-bind="bot.name">Satış Danışmanı</h4>
+                                            <p class="text-sm text-muted-foreground" data-bind="bot.description">Ürün bilgileri ve satış desteği</p>
+                                            <div class="flex items-center space-x-4 mt-1">
+                                                <span class="text-xs px-2 py-1 bg-green-500/20 text-green-400 rounded-full">Aktif</span>
+                                                <span class="text-xs text-muted-foreground" data-bind="bot.lastActivity">Son güncelleme: 1 gün önce</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="p-2 text-muted-foreground hover:text-foreground transition-colors" title="Düzenle">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="p-2 text-muted-foreground hover:text-foreground transition-colors" title="Test Et">
+                                            <i class="fas fa-play"></i>
+                                        </button>
+                                        <button class="p-2 text-muted-foreground hover:text-red-400 transition-colors" title="Sil">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center justify-between p-4 bg-secondary/30 rounded-lg border border-border hover:border-primary/50 transition-colors" data-mock="true">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-500 rounded-lg flex items-center justify-center">
+                                            <i class="fas fa-robot text-white"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-medium" data-bind="bot.name">Teknik Destek</h4>
+                                            <p class="text-sm text-muted-foreground" data-bind="bot.description">Teknik sorunlar ve çözümler</p>
+                                            <div class="flex items-center space-x-4 mt-1">
+                                                <span class="text-xs px-2 py-1 bg-yellow-500/20 text-yellow-400 rounded-full">Eğitim Aşamasında</span>
+                                                <span class="text-xs text-muted-foreground" data-bind="bot.lastActivity">Son güncelleme: 3 gün önce</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="p-2 text-muted-foreground hover:text-foreground transition-colors" title="Düzenle">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="p-2 text-muted-foreground hover:text-foreground transition-colors" title="Test Et">
+                                            <i class="fas fa-play"></i>
+                                        </button>
+                                        <button class="p-2 text-muted-foreground hover:text-red-400 transition-colors" title="Sil">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <!-- @END_MAP )) -->
+                            </div>
+                        </div>
+                        
+                        <!-- Integration Section -->
+                        <div class="bg-card rounded-lg cosmic-border">
+                            <div class="p-6 border-b border-border">
+                                <h3 class="text-lg font-semibold">Entegrasyon Kodları</h3>
+                                <p class="text-muted-foreground">Botlarınızı web sitenize kolayca ekleyin</p>
+                            </div>
+                            <div class="p-6 space-y-4">
+                                <!-- WordPress Integration -->
+                                <div class="space-y-2">
+                                    <div class="flex items-center justify-between">
+                                        <h4 class="font-medium flex items-center">
+                                            <i class="fab fa-wordpress text-blue-400 mr-2"></i>
+                                            WordPress Entegrasyonu
+                                        </h4>
+                                        <button class="text-sm px-3 py-1 bg-secondary text-secondary-foreground rounded-md hover:bg-secondary/80 transition-colors">
+                                            Kopyala
+                                        </button>
+                                    </div>
+                                    <div class="bg-muted rounded-md p-3 font-mono text-sm text-muted-foreground overflow-x-auto">
+                                        &lt;script src="https://spacebot.ai/embed/widget.js" data-bot-id="your-bot-id"&gt;&lt;/script&gt;
+                                    </div>
+                                </div>
+                                
+                                <!-- Jivo Integration -->
+                                <div class="space-y-2">
+                                    <div class="flex items-center justify-between">
+                                        <h4 class="font-medium flex items-center">
+                                            <i class="fas fa-comments text-green-400 mr-2"></i>
+                                            Jivo Entegrasyonu
+                                        </h4>
+                                        <button class="text-sm px-3 py-1 bg-secondary text-secondary-foreground rounded-md hover:bg-secondary/80 transition-colors">
+                                            Kopyala
+                                        </button>
+                                    </div>
+                                    <div class="bg-muted rounded-md p-3 font-mono text-sm text-muted-foreground overflow-x-auto">
+                                        &lt;script&gt;window.spaceBotConfig = {botId: 'your-bot-id', apiKey: 'your-api-key'};&lt;/script&gt;
+                                    </div>
+                                </div>
+                                
+                                <!-- Generic Integration -->
+                                <div class="space-y-2">
+                                    <div class="flex items-center justify-between">
+                                        <h4 class="font-medium flex items-center">
+                                            <i class="fas fa-code text-purple-400 mr-2"></i>
+                                            Genel HTML/JS Widget
+                                        </h4>
+                                        <button class="text-sm px-3 py-1 bg-secondary text-secondary-foreground rounded-md hover:bg-secondary/80 transition-colors">
+                                            Kopyala
+                                        </button>
+                                    </div>
+                                    <div class="bg-muted rounded-md p-3 font-mono text-sm text-muted-foreground overflow-x-auto">
+                                        &lt;div id="spacebot-widget"&gt;&lt;/div&gt;<br/>
+                                        &lt;script&gt;SpaceBot.init({container: '#spacebot-widget', botId: 'your-bot-id'});&lt;/script&gt;
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sidebar Content -->
+                    <div class="space-y-6">
+                        <!-- Quick Test Chat -->
+                        <div class="bg-card rounded-lg cosmic-border">
+                            <div class="p-6 border-b border-border">
+                                <h3 class="text-lg font-semibold flex items-center">
+                                    <i class="fas fa-flask mr-2 text-accent"></i>
+                                    Hızlı Test
+                                </h3>
+                                <p class="text-sm text-muted-foreground">Botunuzu hemen test edin</p>
+                            </div>
+                            <div class="p-4">
+                                <!-- Chat Messages -->
+                                <div class="space-y-3 mb-4 h-64 overflow-y-auto">
+                                    <!-- Bot Message -->
+                                    <div class="flex items-start space-x-2" data-mock="true">
+                                        <div class="w-8 h-8 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center flex-shrink-0">
+                                            <i class="fas fa-robot text-white text-xs"></i>
+                                        </div>
+                                        <div class="bg-secondary/50 rounded-lg p-3 max-w-xs">
+                                            <p class="text-sm">Merhaba! Size nasıl yardımcı olabilirim?</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- User Message -->
+                                    <div class="flex items-start space-x-2 justify-end" data-mock="true">
+                                        <div class="bg-primary rounded-lg p-3 max-w-xs">
+                                            <p class="text-sm text-primary-foreground">Ürün fiyatları hakkında bilgi alabilir miyim?</p>
+                                        </div>
+                                        <div class="w-8 h-8 bg-muted rounded-full flex items-center justify-center flex-shrink-0">
+                                            <i class="fas fa-user text-muted-foreground text-xs"></i>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Bot Response -->
+                                    <div class="flex items-start space-x-2" data-mock="true">
+                                        <div class="w-8 h-8 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center flex-shrink-0">
+                                            <i class="fas fa-robot text-white text-xs"></i>
+                                        </div>
+                                        <div class="bg-secondary/50 rounded-lg p-3 max-w-xs">
+                                            <p class="text-sm">Tabii ki! Hangi ürün kategorisi ile ilgileniyorsunuz? Size en güncel fiyat listesini sunabilirim.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Chat Input -->
+                                <div class="flex space-x-2">
+                                    <input type="text" placeholder="Mesajınızı yazın..." class="flex-1 px-3 py-2 bg-input border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-ring"/>
+                                    <button class="px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors">
+                                        <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Recent Activity -->
+                        <div class="bg-card rounded-lg cosmic-border">
+                            <div class="p-6 border-b border-border">
+                                <h3 class="text-lg font-semibold">Son Aktiviteler</h3>
+                            </div>
+                            <div class="p-6 space-y-4">
+                                <!-- @MAP: activities.map(activity => ( -->
+                                <div class="flex items-start space-x-3" data-mock="true">
+                                    <div class="w-2 h-2 bg-green-400 rounded-full mt-2 flex-shrink-0"></div>
+                                    <div>
+                                        <p class="text-sm" data-bind="activity.description">Müşteri Destek Botu 15 yeni mesaj yanıtladı</p>
+                                        <p class="text-xs text-muted-foreground" data-bind="activity.time">5 dakika önce</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start space-x-3" data-mock="true">
+                                    <div class="w-2 h-2 bg-blue-400 rounded-full mt-2 flex-shrink-0"></div>
+                                    <div>
+                                        <p class="text-sm" data-bind="activity.description">Teknik Destek botuna yeni cevap eklendi</p>
+                                        <p class="text-xs text-muted-foreground" data-bind="activity.time">2 saat önce</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start space-x-3" data-mock="true">
+                                    <div class="w-2 h-2 bg-accent rounded-full mt-2 flex-shrink-0"></div>
+                                    <div>
+                                        <p class="text-sm" data-bind="activity.description">Satış Danışmanı bot performansı güncellendi</p>
+                                        <p class="text-xs text-muted-foreground" data-bind="activity.time">1 gün önce</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start space-x-3" data-mock="true">
+                                    <div class="w-2 h-2 bg-orange-400 rounded-full mt-2 flex-shrink-0"></div>
+                                    <div>
+                                        <p class="text-sm" data-bind="activity.description">WordPress entegrasyonu tamamlandı</p>
+                                        <p class="text-xs text-muted-foreground" data-bind="activity.time">2 gün önce</p>
+                                    </div>
+                                </div>
+                                <!-- @END_MAP )) -->
+                            </div>
+                        </div>
+                        
+                        <!-- Performance Chart -->
+                        <div class="bg-card rounded-lg cosmic-border">
+                            <div class="p-6 border-b border-border">
+                                <h3 class="text-lg font-semibold">Haftalık Performans</h3>
+                            </div>
+                            <div class="p-6">
+                                <!-- Simple Chart Representation -->
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span>Pazartesi</span>
+                                        <div class="flex-1 mx-3 bg-muted rounded-full h-2">
+                                            <div class="bg-gradient-to-r from-primary to-accent h-2 rounded-full" style="width: 85%"></div>
+                                        </div>
+                                        <span class="text-muted-foreground">850</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span>Salı</span>
+                                        <div class="flex-1 mx-3 bg-muted rounded-full h-2">
+                                            <div class="bg-gradient-to-r from-primary to-accent h-2 rounded-full" style="width: 72%"></div>
+                                        </div>
+                                        <span class="text-muted-foreground">720</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span>Çarşamba</span>
+                                        <div class="flex-1 mx-3 bg-muted rounded-full h-2">
+                                            <div class="bg-gradient-to-r from-primary to-accent h-2 rounded-full" style="width: 95%"></div>
+                                        </div>
+                                        <span class="text-muted-foreground">950</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span>Perşembe</span>
+                                        <div class="flex-1 mx-3 bg-muted rounded-full h-2">
+                                            <div class="bg-gradient-to-r from-primary to-accent h-2 rounded-full" style="width: 68%"></div>
+                                        </div>
+                                        <span class="text-muted-foreground">680</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span>Cuma</span>
+                                        <div class="flex-1 mx-3 bg-muted rounded-full h-2">
+                                            <div class="bg-gradient-to-r from-primary to-accent h-2 rounded-full" style="width: 88%"></div>
+                                        </div>
+                                        <span class="text-muted-foreground">880</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: DashboardContent -->
+        </main>
+        <!-- @END_COMPONENT: MainContent -->
+    </div>
+    <!-- @END_COMPONENT: AppLayout -->
+    
+    <!-- Floating Action Button for Mobile -->
+    <div class="fixed bottom-6 right-6 lg:hidden">
+        <button class="w-14 h-14 bg-gradient-to-br from-primary to-accent rounded-full shadow-lg flex items-center justify-center text-white animate-pulse-glow">
+            <i class="fas fa-plus text-xl"></i>
+        </button>
+    </div>
+    
+    <script>
+        // TODO: Implement business logic for bot management, API calls, and state management
+        (function() {
+            // Simple interactions for demo purposes
+            document.addEventListener('DOMContentLoaded', function() {
+                // Animate stats on load
+                const statElements = document.querySelectorAll('[data-bind]');
+                statElements.forEach(el => {
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        el.style.transition = 'all 0.6s ease';
+                        el.style.opacity = '1';
+                        el.style.transform = 'translateY(0)';
+                    }, Math.random() * 500);
+                });
+                
+                // Add hover effects to cards
+                const cards = document.querySelectorAll('.cosmic-border');
+                cards.forEach(card => {
+                    card.addEventListener('mouseenter', function() {
+                        this.style.transform = 'translateY(-2px)';
+                        this.style.transition = 'transform 0.3s ease';
+                    });
+                    
+                    card.addEventListener('mouseleave', function() {
+                        this.style.transform = 'translateY(0)';
+                    });
+                });
+                
+                // Simulate real-time updates
+                setInterval(() => {
+                    const messageCount = document.querySelector('[data-bind="stats.monthlyMessages"]');
+                    if (messageCount) {
+                        let current = parseInt(messageCount.textContent.replace(',', ''));
+                        current += Math.floor(Math.random() * 5) + 1;
+                        messageCount.textContent = current.toLocaleString();
+                    }
+                }, 10000);
+            });
+        })();
+    </script>
+</body>
+</html>

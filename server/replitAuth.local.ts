@@ -1,4 +1,3 @@
-@"
 import type { Express, RequestHandler } from "express";
 
 /** Session middleware (no-op) */
@@ -16,4 +15,3 @@ export const isAuthenticated: RequestHandler = (req, _res, next) => {
   (req as any).user = { claims: { sub: "local-admin" } };
   next();
 };
-"@ | Set-Content .\server\replitAuth.local.ts -Encoding UTF8

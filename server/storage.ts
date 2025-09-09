@@ -102,7 +102,7 @@ export class DatabaseStorage implements IStorage {
     const result = await db
       .delete(bots)
       .where(and(eq(bots.id, id), eq(bots.userId, userId)));
-    return result.rowCount > 0;
+    return (result.rowCount ?? 0) > 0;
   }
 
   async getBot(id: string, userId: string): Promise<Bot | undefined> {
@@ -152,15 +152,25 @@ export class DatabaseStorage implements IStorage {
   }
 
   async deleteBotQnA(id: string, userId: string): Promise<boolean> {
-    const result = await db
-      .delete(botQnAs)
-      .using(bots)
+    // First verify the QnA belongs to a bot owned by the user
+    const qna = await db
+      .select({ botId: botQnAs.botId })
+      .from(botQnAs)
+      .innerJoin(bots, eq(botQnAs.botId, bots.id))
       .where(and(
         eq(botQnAs.id, id),
-        eq(botQnAs.botId, bots.id),
         eq(bots.userId, userId)
-      ));
-    return result.rowCount > 0;
+      ))
+      .limit(1);
+      
+    if (qna.length === 0) {
+      return false;
+    }
+    
+    const result = await db
+      .delete(botQnAs)
+      .where(eq(botQnAs.id, id));
+    return (result.rowCount ?? 0) > 0;
   }
 
   // Bot conversation operations

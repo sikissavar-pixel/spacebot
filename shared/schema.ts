@@ -96,6 +96,7 @@ export const botConversationsRelations = relations(botConversations, ({ one }) =
 
 // Schemas for validation
 export const insertUserSchema = createInsertSchema(users).pick({
+  id: true,
   email: true,
   firstName: true,
   lastName: true,
